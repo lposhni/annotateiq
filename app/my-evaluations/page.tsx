@@ -20,7 +20,11 @@ export default async function MyEvaluationsPage() {
     .eq("id", user.id)
     .single();
 
-  if (profileError || profile?.role !== "evaluator") {
+  if (
+    profileError ||
+    !profile ||
+    !["evaluator", "researcher"].includes(profile.role)
+  ) {
     redirect("/dashboard");
   }
 
